@@ -18,7 +18,9 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import GameTile from './GameTile.vue'
-import type { GameTile as GameTileType, DifficultyLevel } from '../composables/useMemoryGame'
+import type { GameTile as GameTileType, DifficultyLevel } from '../types/game'
+import type { ResponsiveBreakpoints, SpacingConfig, GridConfig, GridDimensions } from '../types/ui'
+import { UI_CONFIG } from '../config/ui'
 
 interface Props {
   tiles: GameTileType[]
@@ -76,28 +78,28 @@ const rows = computed(() => {
   }
 })
 
-// Constants for responsive design
-const BREAKPOINTS = {
-  MOBILE: 768,
-  TABLET: 1024
+// Use centralized UI configuration
+const BREAKPOINTS: ResponsiveBreakpoints = {
+  MOBILE: UI_CONFIG.BREAKPOINTS.MOBILE,
+  TABLET: UI_CONFIG.BREAKPOINTS.TABLET
 } as const
 
-const SPACING = {
-  MOBILE_PADDING: 32,
-  TABLET_PADDING: 64,
-  MOBILE_VERTICAL_OFFSET: 200,
-  DESKTOP_VERTICAL_OFFSET: 150,
-  MOBILE_GAP: 8,
-  DESKTOP_GAP: 12
+const SPACING: SpacingConfig = {
+  MOBILE_PADDING: UI_CONFIG.SPACING.MOBILE_PADDING,
+  TABLET_PADDING: UI_CONFIG.SPACING.TABLET_PADDING,
+  MOBILE_VERTICAL_OFFSET: UI_CONFIG.SPACING.MOBILE_VERTICAL_OFFSET,
+  DESKTOP_VERTICAL_OFFSET: UI_CONFIG.SPACING.DESKTOP_VERTICAL_OFFSET,
+  MOBILE_GAP: UI_CONFIG.SPACING.MOBILE_GAP,
+  DESKTOP_GAP: UI_CONFIG.SPACING.DESKTOP_GAP
 } as const
 
-const GRID_CONFIG = {
-  CARD_WIDTH: 120,
-  CARD_HEIGHT: 240,
-  MIN_GRID_WIDTH_MOBILE: 320,
-  MIN_GRID_WIDTH_DESKTOP: 700,
-  MAX_DESKTOP_WIDTH: 1200,
-  DESKTOP_WIDTH_RATIO: 0.8
+const GRID_CONFIG: GridConfig = {
+  CARD_WIDTH: UI_CONFIG.GRID.CARD_WIDTH,
+  CARD_HEIGHT: UI_CONFIG.GRID.CARD_HEIGHT,
+  MIN_GRID_WIDTH_MOBILE: UI_CONFIG.GRID.MIN_GRID_WIDTH_MOBILE,
+  MIN_GRID_WIDTH_DESKTOP: UI_CONFIG.GRID.MIN_GRID_WIDTH_DESKTOP,
+  MAX_DESKTOP_WIDTH: UI_CONFIG.GRID.MAX_DESKTOP_WIDTH,
+  DESKTOP_WIDTH_RATIO: UI_CONFIG.GRID.DESKTOP_WIDTH_RATIO
 } as const
 
 const gridDimensions = computed(() => {
@@ -145,14 +147,14 @@ const gridDimensions = computed(() => {
   const scaleY = availableHeight / base.height
   const scale = Math.min(scaleX, scaleY, 1)
   
-  // Ensure minimum width is respected
-  const finalWidth = Math.max(Math.floor(base.width * scale), minGridWidth)
+  // For mobile, use almost full width
+  const finalWidth = isMobile ? Math.max(availableWidth, minGridWidth) : Math.max(Math.floor(base.width * scale), minGridWidth)
   const finalHeight = Math.floor(base.height * scale)
   
   return {
     width: finalWidth,
     height: finalHeight
-  }
+  } as GridDimensions
 })
 
 const gridWidth = computed(() => `${gridDimensions.value.width}px`)
@@ -177,7 +179,14 @@ const gridGap = computed(() => {
 
 @media (max-width: 767px) {
   .game-board {
-    padding: 0.5rem;
+    padding: 0.25rem;
+  }
+}
+
+/* iPhone 12 specific optimizations */
+@media (max-width: 390px) {
+  .game-board {
+    padding: 0.125rem;
   }
 }
 </style>

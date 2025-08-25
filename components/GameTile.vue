@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { GameTile } from '../composables/useMemoryGame'
+import type { GameTile } from '../types/game'
 
 interface Props {
   tile: GameTile
@@ -199,9 +199,21 @@ const parallaxStyle = computed(() => {
 }
 
 .question-mark {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: bold;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 767px) {
+  .question-mark {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .question-mark {
+    font-size: 1.25rem;
+  }
 }
 
 .weapon-name {
@@ -225,6 +237,38 @@ const parallaxStyle = computed(() => {
   border-radius: 4px;
   display: inline-block;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 767px) {
+  .weapon-name {
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+  }
+  
+  .skin-name {
+    font-size: 0.625rem;
+    margin-bottom: 2px;
+  }
+  
+  .rarity-badge {
+    font-size: 0.5rem;
+    padding: 1px 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  .weapon-name {
+    font-size: 0.625rem;
+  }
+  
+  .skin-name {
+    font-size: 0.5rem;
+  }
+  
+  .rarity-badge {
+    font-size: 0.4rem;
+    padding: 1px 3px;
+  }
 }
 
 /* Matched card effects - only for matched cards */
